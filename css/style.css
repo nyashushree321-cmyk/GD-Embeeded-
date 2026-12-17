@@ -1540,3 +1540,57 @@ p, li, dd, address, a { overflow-wrap: anywhere; }
   .site-header .brand .brand-logo { width: 105px; }
   .site-header .nav-toggle { padding: .5rem .62rem; font-size: .82rem; }
 }
+
+/* Footer logo: header logo recoloured for the dark blue footer, no background box */
+.site-footer .brand {
+  background: transparent;
+  padding: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+.site-footer .brand img,
+.site-footer .brand .brand-logo {
+  width: clamp(170px, 18vw, 220px);
+  background: transparent;
+}
+
+
+/* ---------- Floating WhatsApp (bottom-left) and Call (bottom-right) buttons ---------- */
+:root { --fab-size: 56px; --fab-gap: 20px; --fab-bottom: 72px; }
+.fab {
+  position: fixed;
+  bottom: calc(var(--fab-bottom) + env(safe-area-inset-bottom, 0px));
+  width: var(--fab-size);
+  height: var(--fab-size);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  text-decoration: none;
+  z-index: 90;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .28);
+  transition: transform .2s ease, box-shadow .2s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.fab svg { width: 56%; height: 56%; display: block; }
+.fab:hover, .fab:focus-visible { transform: translateY(-3px) scale(1.06); box-shadow: 0 10px 24px rgba(0, 0, 0, .34); color: #fff; }
+.fab:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.fab-whatsapp { left: calc(var(--fab-gap) + env(safe-area-inset-left, 0px)); background: #25d366; }
+.fab-call { right: calc(var(--fab-gap) + env(safe-area-inset-right, 0px)); background: linear-gradient(135deg, #0798b3, #082b4f); }
+.fab::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: inherit;
+  opacity: .45;
+  z-index: -1;
+  animation: fab-pulse 2.4s ease-out infinite;
+}
+@keyframes fab-pulse { 0% { transform: scale(1); opacity: .45; } 100% { transform: scale(1.6); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .fab::before { animation: none; } .fab { transition: none; } }
+@media (max-width: 600px) {
+  :root { --fab-size: 52px; --fab-gap: 14px; --fab-bottom: 72px; }
+}
+@media print { .fab { display: none; } }
