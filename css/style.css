@@ -1540,3 +1540,16 @@ p, li, dd, address, a { overflow-wrap: anywhere; }
   .site-header .brand .brand-logo { width: 105px; }
   .site-header .nav-toggle { padding: .5rem .62rem; font-size: .82rem; }
 }
+
+/* Footer logo: header logo recoloured for the dark blue footer, no background box */
+.site-footer .brand {
+  background: transparent;
+  padding: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+.site-footer .brand img,
+.site-footer .brand .brand-logo {
+  width: clamp(170px, 18vw, 220px);
+  background: transparent;
+}
