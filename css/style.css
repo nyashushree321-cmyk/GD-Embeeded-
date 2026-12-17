@@ -1553,8 +1553,6 @@ p, li, dd, address, a { overflow-wrap: anywhere; }
   width: clamp(170px, 18vw, 220px);
   background: transparent;
 }
-
-
 /* ---------- Floating WhatsApp (bottom-left) and Call (bottom-right) buttons ---------- */
 :root { --fab-size: 56px; --fab-gap: 20px; --fab-bottom: 20px; }
 .fab {
